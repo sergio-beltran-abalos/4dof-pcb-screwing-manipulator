@@ -109,11 +109,12 @@ An overhead gantry mounts the camera perpendicular to the PCB plane to eliminate
 
 ---
 
-## Documentation
+## Documentation & Recognition
 
-Technical engineering reports are included in [`docs/`](docs/):
+Technical engineering reports and official recognition are included in [`docs/`](docs/):
 - [`forward_kinematics_dh_model.pdf`](docs/forward_kinematics_dh_model.pdf) — Denavit–Hartenberg modeling and homogeneous transformation derivation.
 - [`system_design_and_ros2_control.pdf`](docs/system_design_and_ros2_control.pdf) — Full CAD, static torque analysis, PCB V2.0 design, ROS 2 / micro-ROS graph, DLS inverse kinematics, and comparative experimental validation.
+- [`utec_elmt_2026_1_certificate.pdf`](docs/utec_elmt_2026_1_certificate.pdf) — Official Certificate of Outstanding Participation, **UTEC ELMT 2026-1 Electronics & Mechatronics Projects Fair** (July 2026).
 
 ---
 
