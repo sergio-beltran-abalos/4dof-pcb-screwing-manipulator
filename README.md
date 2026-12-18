@@ -48,7 +48,7 @@ The architecture splits high-level spatial planning (PC running ROS 2 Humble) fr
   <img src="assets/ros2_graph.png" alt="ROS 2 Distributed Node Graph" width="85%" />
 </p>
 
-- **`/IKine`**: Consumes Cartesian target coordinates `[x, y, z]` from the overhead vision pipeline, computes inverse kinematics via iterative **Damped Least Squares (DLS)** ($\lambda = 0.03$, convergence threshold $\epsilon = 1\text{ mm}$), plans smooth **quintic polynomial trajectories**, and publishes `sensor_msgs/msg/JointState` on `/joint_commands`.
+- **High-level FK / IK / Cartesian controller**: The design report describes the DLS and trajectory pipeline. The recovered ROS nodes publish four target angles (degrees) as `std_msgs/msg/Float32MultiArray` on `/joint_commands` and consume radian feedback on `/joint_states`. The vision node publishes ROI-based hole positions separately. See the [source interface map](ros2_ws/README.md#interfaces).
 - **`/esp32node`**: Bidirectional **micro-ROS** serial bridge at 50 Hz; streams `/joint_commands` to the ESP32 and publishes live potentiometer-measured joint angles on `/joint_states`.
 - **`/robot_state_publisher` & `/rviz2`**: Synchronizes the live digital twin (`URDF` / `/tf`) with physical joint telemetry, while `/FKine` validates end-effector Cartesian accuracy in real time.
 
@@ -113,13 +113,15 @@ An overhead gantry mounts the camera perpendicular to the PCB plane to reduce pe
 
 ## Engineering Artifacts & Reproducibility
 
-The public repository contains the design report, kinematic derivation, visual inspection results, CAD and PCB views, node graph, and hardware demo. These artifacts establish the architecture, personal contribution and experimental observations.
+The public repository includes the design report, original high-level ROS 2 source, URDF, mesh geometry, launch files, visual inspection results, CAD and PCB views, and hardware demo. A cleaned, source-only workspace is available in [`ros2_ws/`](ros2_ws/README.md), with simulation instructions and offline kinematics checks.
+
+The source includes Pinocchio-based FK, DLS IK, quintic trajectories, Cartesian control, an RViz servo simulator, and OpenCV hole detection. The recovered vision and motion nodes expose their respective ROS interfaces. The camera-to-base transform and complete automatic fastening orchestration remain to be recovered.
 
 | Component | Current evidence | Inputs needed for a full reproduction |
 | :--- | :--- | :--- |
-| ROS 2 planning | Node graph, kinematics report, RViz2 model screenshot | Original ROS 2 packages, URDF and launch/config files |
+| ROS 2 planning | [Original ROS 2 packages, URDF, STL meshes, simulation and offline tests](ros2_ws/README.md) | Full project calibration and autonomous fastening orchestration |
 | ESP32 joint actuation | PCB schematic, firmware architecture, feedback description | Original micro-ROS firmware and calibration parameters |
-| Computer vision | Before/after detection images | Original detection script, camera calibration and labeled test records |
+| Computer vision | [Original detection node](ros2_ws/src/my_first_pkg/my_first_pkg/camara_node.py), before/after detection images | Camera-to-base calibration and labeled test records |
 | Hardware | CAD/PCB screenshots, physical demo | Editable CAD and KiCad project files, bill of materials |
 
 ## Documentation & Recognition
