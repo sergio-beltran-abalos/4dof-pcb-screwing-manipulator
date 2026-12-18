@@ -14,7 +14,7 @@ This workspace contains source from the UTEC team's original robotics project ar
 | OpenCV hole detection and metric coordinates | [camara_node.py](src/my_first_pkg/my_first_pkg/camara_node.py) |
 | 4-revolute-joint model, STL geometry, launch files | [my_robot_description](src/my_robot_description/) |
 
-The maintained subset uses the URDF-referenced Pinocchio implementation. The DH implementation is included as earlier modelling evidence. Package names and control code originate from the project. Workspace recovery fixed portable model resolution, ROS package metadata and entry points, simulator joint names and camera backend selection.
+The maintained subset uses the URDF-referenced Pinocchio implementation. The DH implementation is included as earlier modelling evidence. Package names and control code originate from the project. Workspace recovery fixed portable model resolution, ROS package metadata and entry points, simulator joint names and camera backend selection. Two numerical corrections were also made: the DH pose helper now returns the rotation quaternion, and pose IK success requires both position and pointing tolerances.
 
 ## Build on Ubuntu 22.04 / ROS 2 Humble
 
@@ -69,6 +69,6 @@ With Python, NumPy and Pinocchio available, run:
 python -m unittest discover -s tests -v
 ```
 
-These tests validate the recovered model and mesh references, numerical Jacobian, reachable-position IK and quintic endpoint conditions. Simulation and physical hardware commissioning require a ROS 2 Humble environment and project-specific hardware calibration. The original micro-ROS agent is an upstream dependency; its generated build files are excluded. The ESP32 firmware is still to be recovered.
+These tests validate the recovered model and mesh references, numerical Jacobian, reachable-position IK, pose-alignment rejection, quaternion conversion and quintic endpoint conditions. Simulation and physical hardware commissioning require a ROS 2 Humble environment and project-specific hardware calibration. The original micro-ROS agent is an upstream dependency; its generated build files are excluded. The ESP32 firmware is still to be recovered.
 
 Team and project context are documented in the [main README](../README.md).

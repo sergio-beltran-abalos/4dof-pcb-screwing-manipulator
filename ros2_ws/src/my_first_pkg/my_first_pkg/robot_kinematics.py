@@ -129,7 +129,8 @@ class RobotKinematics:
                 z = rot[:, col]
                 e_ori = np.cross(z, eje_deseado)
 
-                if np.linalg.norm(e_pos) < eps_pos and np.linalg.norm(e_ori) < eps_ori:
+                angle_error = np.arccos(np.clip(np.dot(z, eje_deseado), -1.0, 1.0))
+                if np.linalg.norm(e_pos) < eps_pos and angle_error < eps_ori:
                     break
 
                 J_aug = np.vstack([Jp, w_ori * Jo])
@@ -146,7 +147,8 @@ class RobotKinematics:
                 best = (q.copy(), err_pos * 1000, apunta)
 
         q_best, err_pos_mm, apunta = best
-        ok = err_pos_mm < 10.0
+        angle_error = np.arccos(np.clip(apunta, -1.0, 1.0))
+        ok = err_pos_mm < 10.0 and angle_error < eps_ori
         return q_best, ok, err_pos_mm, apunta
 
     def _build_seeds(self, q0, seeds_extra, orient=False):

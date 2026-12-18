@@ -108,4 +108,7 @@ def ikine(xdes, q0, lambda_damp=0.03, epsilon=0.001, max_iter=2000):
 
 def TF2xyzquat(T):
     """Extract [x, y, z, qx, qy, qz, qw] from a 4×4 transform."""
-    return np.array([T[0,3], T[1,3], T[2,3], 0.0, 0.0, 0.0, 1.0])
+    from pinocchio import Quaternion
+
+    T = np.asarray(T, dtype=float)
+    return np.concatenate((T[:3, 3], Quaternion(T[:3, :3]).coeffs()))
