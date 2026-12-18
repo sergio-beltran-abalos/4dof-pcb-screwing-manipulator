@@ -3,7 +3,7 @@
 [![ROS 2](https://img.shields.io/badge/ROS%202-Humble-22314E?style=flat-square&logo=ros&logoColor=white)](https://docs.ros.org/en/humble/)
 [![micro-ROS](https://img.shields.io/badge/micro--ROS-ESP32%20%40%2050%20Hz-E7352C?style=flat-square&logo=espressif&logoColor=white)](https://micro.ros.org/)
 [![OpenCV](https://img.shields.io/badge/Vision-Overhead%20Hole%20Detection-5C3EE8?style=flat-square&logo=opencv&logoColor=white)](#computer-vision--results)
-[![KiCad](https://img.shields.io/badge/PCB-2--Layer%20Custom%20Board-314CB0?style=flat-square&logo=kicad&logoColor=white)](#custom-electronics--pcb-v20)
+[![KiCad](https://img.shields.io/badge/PCB-2--Layer%20Custom%20Board-314CB0?style=flat-square&logo=kicad&logoColor=white)](#mechanical--electronic-design)
 
 > Design, fabrication, custom PCB integration, and ROS 2 / micro-ROS high-level control of a **4-DOF R-R-R-R serial manipulator** with an overhead computer-vision system and decoupled DC screwdriver end-effector for automated PCB fastening.
 
@@ -22,12 +22,14 @@
 | :--- | :---: |
 | **Mean Cartesian Positioning Error** | **0.8 mm** |
 | **Maximum Positioning Error** | **2.0 mm** |
-| **PCB Screw-Hole Detection Accuracy** | **100%** |
+| **PCB Screw-Hole Detection in the Reported Demonstration** | **100%** |
 | **Average Fastening Cycle Time** | **15 s** |
 | **ROS 2 ↔ ESP32 Control Rate** | **50 Hz** ($\Delta t = 20\text{ ms}$) |
 | **Workspace Coverage** | $\approx 280\text{ mm}$ safe XY radius ($100 \times 100\text{ mm}$ PCB cell) |
 
 ---
+
+The positioning, detection and cycle-time figures were reported in the team's university project poster and engineering documentation. The 100% detection result refers to the demonstrated PCB test conditions. The available summary does not state the number of trials or holes used to compute that rate, so it should be treated as a demonstration result until the underlying test records are recovered. The 15 s average is a prototype cycle-time measurement.
 
 ## My Role
 
@@ -100,7 +102,7 @@ The architecture splits high-level spatial planning (PC running ROS 2 Humble) fr
 
 ## Computer Vision & Results
 
-An overhead gantry mounts the camera perpendicular to the PCB plane to eliminate perspective distortion, detecting both empty mounting holes and fastened screws with **100% detection accuracy**:
+An overhead gantry mounts the camera perpendicular to the PCB plane to reduce perspective distortion. The following examples show detection of holes before and after fastening on the tested PCB:
 
 <p align="center">
   <img src="assets/vision_hole_detection_empty.jpg" alt="Hole Detection Empty" width="46%" />
@@ -108,6 +110,17 @@ An overhead gantry mounts the camera perpendicular to the PCB plane to eliminate
 </p>
 
 ---
+
+## Engineering Artifacts & Reproducibility
+
+The public repository contains the design report, kinematic derivation, visual inspection results, CAD and PCB views, node graph, and hardware demo. These artifacts establish the architecture, personal contribution and experimental observations.
+
+| Component | Current evidence | Inputs needed for a full reproduction |
+| :--- | :--- | :--- |
+| ROS 2 planning | Node graph, kinematics report, RViz2 model screenshot | Original ROS 2 packages, URDF and launch/config files |
+| ESP32 joint actuation | PCB schematic, firmware architecture, feedback description | Original micro-ROS firmware and calibration parameters |
+| Computer vision | Before/after detection images | Original detection script, camera calibration and labeled test records |
+| Hardware | CAD/PCB screenshots, physical demo | Editable CAD and KiCad project files, bill of materials |
 
 ## Documentation & Recognition
 
