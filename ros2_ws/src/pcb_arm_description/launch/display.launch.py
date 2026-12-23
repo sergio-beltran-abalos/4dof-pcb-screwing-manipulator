@@ -5,8 +5,8 @@ from pathlib import Path
 
 
 def generate_launch_description():
-    pkg_path = FindPackageShare("my_robot_description").find("my_robot_description")
-    urdf_file = Path(pkg_path) / "urdf" / "brazo_alvaro.urdf"
+    pkg_path = FindPackageShare("pcb_arm_description").find("pcb_arm_description")
+    urdf_file = Path(pkg_path) / "urdf" / "pcb_screwing_arm.urdf"
     robot_description = urdf_file.read_text(encoding="utf-8")
 
     return LaunchDescription([
@@ -17,11 +17,6 @@ def generate_launch_description():
             output='screen'
         ),
 
-	Node(
-            package='joint_state_publisher_gui',
-            executable='joint_state_publisher_gui',
-            output='screen'
-	),
 
         Node(
             package='rviz2',

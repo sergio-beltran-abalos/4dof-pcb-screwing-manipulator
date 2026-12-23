@@ -15,10 +15,10 @@ from rclpy.node import Node
 from sensor_msgs.msg import JointState
 from geometry_msgs.msg import PointStamped
 
-from my_first_pkg.robot_kinematics import RobotKinematics, default_urdf_path
+from pcb_arm_control.robot_kinematics import RobotKinematics, default_urdf_path
 
 URDF = default_urdf_path()
-EE_FRAME = "Efector_Final"     # nombre EXACTO del frame en el URDF
+EE_FRAME = "end_effector"     # nombre EXACTO del frame en el URDF
 BASE_FRAME = "base_link"       # AJUSTA al frame raiz de tu URDF (para RViz)
 ROBOT_TO_MODEL = np.array([1.0, 1.0, 1.0, 1.0])  # signos motor -> modelo
 

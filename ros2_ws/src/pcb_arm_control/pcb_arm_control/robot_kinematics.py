@@ -16,16 +16,16 @@ import pinocchio as pin
 
 def default_urdf_path():
     """Resolve the bundled robot model from a source checkout or ROS installation."""
-    source_model = Path(__file__).resolve().parents[2] / "my_robot_description" / "urdf" / "brazo_alvaro.urdf"
+    source_model = Path(__file__).resolve().parents[2] / "pcb_arm_description" / "urdf" / "pcb_screwing_arm.urdf"
     if source_model.is_file():
         return str(source_model)
     from ament_index_python.packages import get_package_share_directory
-    return str(Path(get_package_share_directory("my_robot_description")) / "urdf" / "brazo_alvaro.urdf")
+    return str(Path(get_package_share_directory("pcb_arm_description")) / "urdf" / "pcb_screwing_arm.urdf")
 
 
 class RobotKinematics:
     """Cinematica y control cinematico de un brazo serial cargado desde URDF."""
-    def __init__(self, urdf_path, ee_frame_name="Efector_Final"):
+    def __init__(self, urdf_path, ee_frame_name="end_effector"):
         self.model = pin.buildModelFromUrdf(urdf_path)
         self.data = self.model.createData()
         self.ee_id = self.model.getFrameId(ee_frame_name)
@@ -243,7 +243,7 @@ def trayectoria_quintica(p0, pf, T, t):
 # ======================================================================
 if __name__ == "__main__":
     URDF = default_urdf_path()
-    kin = RobotKinematics(URDF, ee_frame_name="Efector_Final")
+    kin = RobotKinematics(URDF, ee_frame_name="end_effector")
 
     q = np.array([0.0, 0.5, 0.5, 0.0])
     p0 = kin.fk(q)

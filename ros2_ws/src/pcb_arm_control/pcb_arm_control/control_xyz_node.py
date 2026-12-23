@@ -17,10 +17,10 @@ from rclpy.node import Node
 from std_msgs.msg import Float32MultiArray
 from sensor_msgs.msg import JointState
 
-from my_first_pkg.robot_kinematics import RobotKinematics, trayectoria_quintica, default_urdf_path
+from pcb_arm_control.robot_kinematics import RobotKinematics, trayectoria_quintica, default_urdf_path
 
 URDF = default_urdf_path()
-EE_FRAME = "Efector_Final"
+EE_FRAME = "end_effector"
 ROBOT_TO_MODEL = np.array([1.0, 1.0, 1.0, 1.0])
 
 RATE_HZ = 50.0        # frecuencia del lazo de control

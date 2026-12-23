@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<robot name="URDF_Robot">
+<robot name="pcb_screwing_arm">
     <link name="base_link">
         <inertial>
             <origin xyz="0.0012944288326006551 -0.00019418150120535858 0.019523226847126193" rpy="0.0 0.0 0.0" />
@@ -9,13 +9,13 @@
         <visual name="base_link_visual">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://my_robot_description/meshes/base_link.stl" scale="0.001 0.001 0.001" />
+                <mesh filename="package://pcb_arm_description/meshes/base_link.stl" scale="0.001 0.001 0.001" />
             </geometry>
         </visual>
         <collision name="base_link_collision">
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
             <geometry>
-                <mesh filename="package://my_robot_description/meshes/base_link.stl" scale="0.001 0.001 0.001" />
+                <mesh filename="package://pcb_arm_description/meshes/base_link.stl" scale="0.001 0.001 0.001" />
             </geometry>
         </collision>
     </link>
@@ -28,13 +28,13 @@
         <visual name="link1_visual">
             <origin xyz="-3.885780586188048e-18 -2.3314683517128293e-17 4.4408920985006264e-17" rpy="7.274280368613203e-19 1.9949319973733334e-17 -1.0342272285975011e-18" />
             <geometry>
-                <mesh filename="package://my_robot_description/meshes/link1.stl" scale="0.001 0.001 0.001" />
+                <mesh filename="package://pcb_arm_description/meshes/link1.stl" scale="0.001 0.001 0.001" />
             </geometry>
         </visual>
         <collision name="link1_collision">
             <origin xyz="-3.885780586188048e-18 -2.3314683517128293e-17 4.4408920985006264e-17" rpy="7.274280368613203e-19 1.9949319973733334e-17 -1.0342272285975011e-18" />
             <geometry>
-                <mesh filename="package://my_robot_description/meshes/link1.stl" scale="0.001 0.001 0.001" />
+                <mesh filename="package://pcb_arm_description/meshes/link1.stl" scale="0.001 0.001 0.001" />
             </geometry>
         </collision>
     </link>
@@ -47,13 +47,13 @@
         <visual name="link2_visual">
             <origin xyz="-3.3302698687620592e-09 -1.759330459094599e-10 -4.052184350628777e-09" rpy="-1.5707963267948968 2.1402150884863907e-16 3.0558733128615505" />
             <geometry>
-                <mesh filename="package://my_robot_description/meshes/link2.stl" scale="0.001 0.001 0.001" />
+                <mesh filename="package://pcb_arm_description/meshes/link2.stl" scale="0.001 0.001 0.001" />
             </geometry>
         </visual>
         <collision name="link2_collision">
             <origin xyz="-3.3302698687620592e-09 -1.759330459094599e-10 -4.052184350628777e-09" rpy="-1.5707963267948968 2.1402150884863907e-16 3.0558733128615505" />
             <geometry>
-                <mesh filename="package://my_robot_description/meshes/link2.stl" scale="0.001 0.001 0.001" />
+                <mesh filename="package://pcb_arm_description/meshes/link2.stl" scale="0.001 0.001 0.001" />
             </geometry>
         </collision>
     </link>
@@ -66,51 +66,51 @@
         <visual name="link3_visual">
             <origin xyz="1.3307952263091894e-09 -2.0209090223488604e-09 1.4632996545403332e-09" rpy="1.5708396540258986 0.0005042159087888723 0.08571935165138232" />
             <geometry>
-                <mesh filename="package://my_robot_description/meshes/link3.stl" scale="0.001 0.001 0.001" />
+                <mesh filename="package://pcb_arm_description/meshes/link3.stl" scale="0.001 0.001 0.001" />
             </geometry>
         </visual>
         <collision name="link3_collision">
             <origin xyz="1.3307952263091894e-09 -2.0209090223488604e-09 1.4632996545403332e-09" rpy="1.5708396540258986 0.0005042159087888723 0.08571935165138232" />
             <geometry>
-                <mesh filename="package://my_robot_description/meshes/link3.stl" scale="0.001 0.001 0.001" />
+                <mesh filename="package://pcb_arm_description/meshes/link3.stl" scale="0.001 0.001 0.001" />
             </geometry>
         </collision>
     </link>
-    <link name="link4_exportar">
+    <link name="link4">
         <inertial>
             <origin xyz="-0.0036834637260242786 0.042860488184313324 0.001117532306941088" rpy="0.0 -2.6780200077478645e-34 0.0" />
             <mass value="0.07908620546512246" />
             <inertia ixx="7.942990766216189e-05" iyy="1.5780181149535396e-05" izz="8.000455133219285e-05" ixy="5.502887491910794e-06" iyz="1.2817426033064483e-05" ixz="-1.101414015622648e-06" />
         </inertial>
-        <visual name="link4_exportar_visual">
+        <visual name="link4_visual">
             <origin xyz="-1.396488654714645e-09 2.5932936154049458e-09 -1.7839755239723587e-09" rpy="1.5700982550557845 0.0005360103704168276 -3.055876522556444" />
             <geometry>
-                <mesh filename="package://my_robot_description/meshes/link4_exportar.stl" scale="0.001 0.001 0.001" />
+                <mesh filename="package://pcb_arm_description/meshes/link4.stl" scale="0.001 0.001 0.001" />
             </geometry>
         </visual>
-        <collision name="link4_exportar_collision">
+        <collision name="link4_collision">
             <origin xyz="-1.396488654714645e-09 2.5932936154049458e-09 -1.7839755239723587e-09" rpy="1.5700982550557845 0.0005360103704168276 -3.055876522556444" />
             <geometry>
-                <mesh filename="package://my_robot_description/meshes/link4_exportar.stl" scale="0.001 0.001 0.001" />
+                <mesh filename="package://pcb_arm_description/meshes/link4.stl" scale="0.001 0.001 0.001" />
             </geometry>
         </collision>
     </link>
-    <link name="Efector_Final">
+    <link name="end_effector">
         <inertial>
             <origin xyz="4.280842265801166e-05 -2.4822306023408735e-08 0.0004981644290886322" rpy="0.0 -0.0 9.62964972193618e-35" />
             <mass value="5.548838024403212e-05" />
             <inertia ixx="3.6031126251896356e-11" iyy="3.583624763852777e-11" izz="6.222953697298106e-11" ixy="-9.855348447934425e-17" iyz="-1.147768514400924e-15" ixz="2.2679733655469537e-12" />
         </inertial>
-        <visual name="Efector_Final_visual">
+        <visual name="end_effector_visual">
             <origin xyz="1.2257587012065584e-09 -3.158691845861483e-09 2.5592449048872366e-10" rpy="-0.0007441293262627789 0.0857161186896768 -0.009197819682929369" />
             <geometry>
-                <mesh filename="package://my_robot_description/meshes/Efector_Final.stl" scale="0.001 0.001 0.001" />
+                <mesh filename="package://pcb_arm_description/meshes/end_effector.stl" scale="0.001 0.001 0.001" />
             </geometry>
         </visual>
-        <collision name="Efector_Final_collision">
+        <collision name="end_effector_collision">
             <origin xyz="1.2257587012065584e-09 -3.158691845861483e-09 2.5592449048872366e-10" rpy="-0.0007441293262627789 0.0857161186896768 -0.009197819682929369" />
             <geometry>
-                <mesh filename="package://my_robot_description/meshes/Efector_Final.stl" scale="0.001 0.001 0.001" />
+                <mesh filename="package://pcb_arm_description/meshes/end_effector.stl" scale="0.001 0.001 0.001" />
             </geometry>
         </collision>
     </link>
@@ -138,13 +138,13 @@
     <joint name="joint_4" type="revolute">
         <origin xyz="0.007390239999999997 -0.08193603000000003 0.0062458400000000025" rpy="2.0954672808076082e-16 -0.008659834164234508 3.141592653589793" />
         <parent link="link3" />
-        <child link="link4_exportar" />
+        <child link="link4" />
         <axis xyz="-0.00047429529163227693 -0.0007409999999998242 0.9999996033819099" />
         <limit lower="-1.570796" upper="1.570796" effort="1000000" velocity="1000000" />
     </joint>
-    <joint name="link4_exportar_Final" type="fixed">
+    <joint name="end_effector_joint" type="fixed">
         <origin xyz="-0.01102345184003987 0.1283511 -0.009910071517618926" rpy="1.5707963267948968 -0.008659834164234508 -3.141592653589793" />
-        <parent link="link4_exportar" />
-        <child link="Efector_Final" />
+        <parent link="link4" />
+        <child link="end_effector" />
     </joint>
 </robot>

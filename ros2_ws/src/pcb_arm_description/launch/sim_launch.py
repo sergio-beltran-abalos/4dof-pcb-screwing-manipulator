@@ -8,7 +8,7 @@ Levanta todo lo necesario para probar el brazo en RViz sin hardware real:
   - rviz2
 
 Uso:
-  ros2 launch my_robot_description sim_launch.py
+  ros2 launch pcb_arm_description sim_launch.py
 """
 
 from launch import LaunchDescription
@@ -19,8 +19,8 @@ from pathlib import Path
 
 
 def generate_launch_description():
-    share = Path(FindPackageShare("my_robot_description").find("my_robot_description"))
-    robot_description = (share / "urdf" / "brazo_alvaro.urdf").read_text(encoding="utf-8")
+    share = Path(FindPackageShare("pcb_arm_description").find("pcb_arm_description"))
+    robot_description = (share / "urdf" / "pcb_screwing_arm.urdf").read_text(encoding="utf-8")
 
     return LaunchDescription([
         Node(
@@ -31,7 +31,7 @@ def generate_launch_description():
             parameters=[{'robot_description': robot_description}],
         ),
         Node(
-            package='my_first_pkg',
+            package='pcb_arm_control',
             executable='sim_servo_node',
             name='sim_servo_node',
             output='screen',

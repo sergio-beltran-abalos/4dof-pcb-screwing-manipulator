@@ -121,7 +121,7 @@ The source includes Pinocchio-based FK, DLS IK, quintic trajectories, Cartesian 
 | :--- | :--- | :--- |
 | ROS 2 planning | [Original ROS 2 packages, URDF, STL meshes, simulation and offline tests](ros2_ws/README.md) | Full project calibration and autonomous fastening orchestration |
 | ESP32 joint actuation | PCB schematic, firmware architecture, feedback description | Original micro-ROS firmware and calibration parameters |
-| Computer vision | [Original detection node](ros2_ws/src/my_first_pkg/my_first_pkg/camara_node.py), before/after detection images | Camera-to-base calibration and labeled test records |
+| Computer vision | [Original detection node](ros2_ws/src/pcb_arm_control/pcb_arm_control/hole_detector_node.py), before/after detection images | Camera-to-base calibration and labeled test records |
 | Hardware | CAD/PCB screenshots, physical demo | Editable CAD and KiCad project files, bill of materials |
 
 ## Documentation & Recognition

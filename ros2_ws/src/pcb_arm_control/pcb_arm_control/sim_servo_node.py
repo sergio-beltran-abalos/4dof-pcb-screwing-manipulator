@@ -3,7 +3,7 @@
 sim_servo_node.py
 ------------------
 Simulador de servos: reemplaza al hardware real (ESP32/Placa V2.0) para
-poder probar fk_node / ik_node / control_cinematico en RViz sin el robot.
+poder probar fk_node / ik_node / control_xyz_node en RViz sin el robot.
 
 - Escucha /joint_commands (angulos objetivo en grados, igual que el robot real)
 - Mueve un estado interno hacia el objetivo a velocidad angular limitada

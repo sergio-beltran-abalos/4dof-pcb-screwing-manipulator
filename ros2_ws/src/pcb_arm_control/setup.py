@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-package_name = 'my_first_pkg'
+package_name = 'pcb_arm_control'
 
 setup(
     name=package_name,
@@ -24,11 +24,11 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'FK_node = my_first_pkg.Fk_node:main',
-            'Ik_node = my_first_pkg.Ik_node:main',
-            'control_cinematico = my_first_pkg.control_cinematico:main',
-            'sim_servo_node = my_first_pkg.sim_servo_node:main',
-            'camara_node = my_first_pkg.camara_node:main',
+            'fk_node = pcb_arm_control.fk_node:main',
+            'ik_node = pcb_arm_control.ik_node:main',
+            'control_xyz_node = pcb_arm_control.control_xyz_node:main',
+            'sim_servo_node = pcb_arm_control.sim_servo_node:main',
+            'hole_detector_node = pcb_arm_control.hole_detector_node:main',
         ],
     },
 )

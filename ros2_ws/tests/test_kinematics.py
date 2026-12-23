@@ -8,10 +8,10 @@ import xml.etree.ElementTree as ET
 import numpy as np
 
 WORKSPACE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(WORKSPACE / "src" / "my_first_pkg"))
+sys.path.insert(0, str(WORKSPACE / "src" / "pcb_arm_control"))
 
-from my_first_pkg.Functions_pruebas import TF2xyzquat
-from my_first_pkg.robot_kinematics import (
+from pcb_arm_control.dh_kinematics import TF2xyzquat
+from pcb_arm_control.robot_kinematics import (
     RobotKinematics,
     default_urdf_path,
     trayectoria_quintica,
@@ -32,7 +32,7 @@ class KinematicsTest(unittest.TestCase):
         self.assertEqual(joints, ["joint_1", "joint_2", "joint_3", "joint_4"])
         self.assertEqual(self.kin.nq, 4)
         for mesh in robot.iter("mesh"):
-            relative = mesh.attrib["filename"].removeprefix("package://my_robot_description/")
+            relative = mesh.attrib["filename"].removeprefix("package://pcb_arm_description/")
             self.assertTrue((path.parent.parent / relative).is_file(), relative)
 
     def test_position_jacobian_matches_finite_difference(self):
